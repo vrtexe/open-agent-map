@@ -1,0 +1,228 @@
+{
+  "layers": {
+    "harness": "Harnesses",
+    "orchestration": "Orchestration",
+    "operating": "Operating layer",
+    "integrations": "Integrations",
+    "skills": "Skills",
+    "build": "Build",
+    "infra": "Infra"
+  },
+  "sublayers": {
+    "harness": {
+      "cli": "terminal|command[- ]line|\\bcli\\b|coding agent|pair program",
+      "overlay": "oh-my-|wrapper (for|around)|layer (on|over) (claude|opencode|codex)|config framework for"
+    },
+    "orchestration": {
+      "runtime": "multiplex|tmux|terminal (workspace|emulator|window manager)|zellij|split panes?",
+      "session": "parallel (agents|sessions)|fleet|session manager|worktree|kanban|many agents|agent sessions",
+      "workflow": "orchestrat|workflow|multi-agent|swarm|planner|crew|team of agents|sdlc|pipeline of agents|dag"
+    },
+    "operating": {
+      "router": "\\brouter\\b|model routing|failover|gateway|proxy for (claude|llm)",
+      "quota": "quota|usage limit|rate limit|account (switch|rotation)",
+      "context": "context (compress|window|engineering)|token (optimi|sav|reduc)|compaction|compress",
+      "memory": "memory|remember|recall|knowledge graph|long-term",
+      "docs": "documentation|\\bdocs?\\b|wiki|onboarding|readme",
+      "history": "history|transcript|session (search|log|viewer|browser)|conversation search",
+      "review": "code review|reviewer|pr review|pull request review|audit",
+      "security": "security|scanner|guard|sandbox|secret|permission|policy|vulnerab",
+      "browser": "browser|playwright|puppeteer|chrom(e|ium)|web automation",
+      "communication": "agent-to-agent|message (bus|each other)|mailbox|inter-agent|\\ba2a\\b|handoff",
+      "sync": "\\bsync\\b|dotfiles|share (skills|config)|cross-client",
+      "telemetry": "telemetry|observab|monitor|dashboard|cost track|usage track|status ?line|trac(e|ing)",
+      "worktrees": "worktree"
+    },
+    "integrations": {
+      "database": "postgres|mysql|sqlite|mongo|redis|database|\\bsql\\b|supabase|clickhouse|snowflake|bigquery",
+      "cloud-devops": "\\baws\\b|azure|gcp|google cloud|cloudflare|kubernetes|k8s|docker|terraform|vercel|netlify|devops|ci/cd",
+      "dev-tools": "github|gitlab|\\bgit\\b|jira|linear|sentry|bitbucket|code search|lsp|ide\\b",
+      "search-web": "web search|search engine|crawl|scrap|fetch|brave|tavily|exa\\b|serp",
+      "knowledge-docs": "notion|confluence|obsidian|knowledge base|documentation|rag\\b|vector",
+      "communication": "slack|discord|email|gmail|telegram|whatsapp|teams\\b|sms",
+      "productivity": "calendar|todo|task|trello|asana|google drive|sheets|office|excel|word\\b|pdf",
+      "data-analytics": "analytics|data warehouse|dashboard|metrics|spreadsheet|csv|bi\\b",
+      "finance": "finance|stripe|payment|crypto|blockchain|trading|bank|invoice|accounting",
+      "design-media": "figma|design|image|video|audio|youtube|spotify|music|3d|blender",
+      "ai-models": "openai|huggingface|model provider|llm api|image generation|speech",
+      "browser": "browser|playwright|puppeteer|chrome",
+      "security": "security|pentest|vulnerab|osint|threat"
+    },
+    "skills": {
+      "frontend-design": "frontend|react|vue|svelte|css|tailwind|\\bui\\b|ux|design",
+      "backend-api": "backend|api design|rest|graphql|spring|django|fastapi|node",
+      "testing-qa": "\\btest|tdd|qa\\b|e2e|playwright",
+      "review-quality": "review|refactor|clean code|lint|quality",
+      "docs-writing": "writing|docs|documentation|copywrit|blog",
+      "devops-cloud": "devops|docker|kubernetes|terraform|aws|azure|gcp|deploy",
+      "data-ml": "data|machine learning|\\bml\\b|analytics|sql|pandas",
+      "security": "security|pentest|vulnerab|threat",
+      "product-business": "product|marketing|sales|seo|business|strategy",
+      "office-docs": "pptx|docx|xlsx|pdf|slides|spreadsheet",
+      "agent-workflow": "planning|brainstorm|debug|workflow|subagent|prompt"
+    },
+    "build": {
+      "framework": "framework|agent sdk|langchain|llamaindex|crewai|autogen|agno|pydantic-ai",
+      "sdk": "\\bsdk\\b|client library|bindings",
+      "protocol": "protocol|\\bmcp sdk|\\bacp\\b|\\ba2a\\b|specification"
+    },
+    "infra": {
+      "inference": "inference|serving|vllm|llama\\.cpp|ollama|tgi\\b|quantiz",
+      "training": "training|fine-?tun|rlhf|\\blora\\b|pre-?train|distill",
+      "vector-data": "vector (database|store|db)|embedding|retrieval",
+      "compute": "gpu|cuda|kernel|accelerat|cluster|scheduler",
+      "gateway": "llm gateway|api gateway|model gateway"
+    }
+  },
+  "layerRules": [
+    {
+      "layer": "infra",
+      "match": "llm-inference|llm-serving|model-serving|fine-tuning|vector-database|\\bvllm\\b|inference engine|training framework|gpu kernel"
+    },
+    {
+      "layer": "orchestration",
+      "match": "orchestrat(e|ion|or) (of |for )?(multiple |parallel |many )?(ai |coding )?agents|multi-agent (orchestration|framework|system|team)|agent (fleet|swarm)|parallel (coding )?agents|terminal multiplexer|agent sessions? manager|kanban for (ai )?agents|team of (ai )?agents"
+    },
+    {
+      "layer": "harness",
+      "match": "(open-source |ai |autonomous )?coding agent (cli|in (your|the) terminal|for (the|your) terminal)|terminal(-based)? (ai )?(coding )?agent|ai pair programm|agentic coding (cli|tool|assistant)|(cli|terminal) (ai )?coding assistant|claude code alternative|coding agent harness"
+    },
+    {
+      "layer": "build",
+      "match": "agent framework|agent sdk|framework for (building )?(ai |llm )?agents|sdk for (building )?(ai )?agents|(a2a|agent client) protocol (sdk|implementation)|reference implementation of"
+    },
+    {
+      "layer": "operating",
+      "match": "(agent|llm|ai) memory|memory (layer|server|store) for (ai )?agents|context (compression|engineering)|token (optimi[sz]|saving)|code review (agent|tool|bot)|security scanner for (ai )?agents|guardrails? for (ai )?agents|observability for (ai |llm )?agents|status ?line|(llm|model) router|quota|session history|agent hooks?"
+    }
+  ],
+  "typeLayer": {
+    "mcp": "integrations",
+    "skill": "skills",
+    "framework": "build",
+    "orchestrator": "orchestration",
+    "agent": "harness",
+    "plugin": "operating"
+  },
+  "harnesses": {
+    "claude-code": "claude[- ]?code|claude[- ]skills?|anthropic skills|\\.claude-plugin|claude plugin",
+    "opencode": "\\bopencode\\b",
+    "codex": "\\bcodex\\b",
+    "gemini-cli": "gemini[- ]cli",
+    "hermes": "\\bhermes\\b",
+    "pi": "\\bpi[- ](coding[- ])?agent\\b|pi-package|\\bpi extension",
+    "cursor": "\\bcursor\\b",
+    "vscode": "vs ?code|visual studio code",
+    "copilot": "copilot"
+  },
+  "sourceHarness": {
+    "claude-marketplaces": [
+      "claude-code"
+    ],
+    "anthropics/claude-plugins-official": [
+      "claude-code"
+    ],
+    "VoltAgent/awesome-claude-code-subagents": [
+      "claude-code"
+    ],
+    "vscode": [
+      "vscode"
+    ]
+  },
+  "categoryHarness": {
+    "Gemini CLI extensions": [
+      "gemini-cli"
+    ],
+    "Pi packages": [
+      "pi"
+    ],
+    "OpenCode plugins": [
+      "opencode"
+    ],
+    "OpenCode agents": [
+      "opencode"
+    ]
+  },
+  "tags": {
+    "synonyms": {
+      "postgresql": "postgres",
+      "mcp-server": "mcp",
+      "mcp-servers": "mcp",
+      "model-context-protocol": "mcp",
+      "modelcontextprotocol": "mcp",
+      "claude-code": "claude-code",
+      "claudecode": "claude-code",
+      "claude-ai": "claude",
+      "anthropic-claude": "claude",
+      "llms": "llm",
+      "large-language-models": "llm",
+      "ai-agents": "agents",
+      "ai-agent": "agents",
+      "agent": "agents",
+      "agentic-ai": "agentic",
+      "k8s": "kubernetes",
+      "js": "javascript",
+      "ts": "typescript",
+      "golang": "go",
+      "nextjs": "next-js",
+      "next.js": "next-js",
+      "web-scraping": "scraping",
+      "webscraping": "scraping",
+      "rag-pipeline": "rag",
+      "retrieval-augmented-generation": "rag",
+      "e2e-testing": "e2e",
+      "end-to-end-testing": "e2e",
+      "code-review": "code-review",
+      "codereview": "code-review",
+      "skills": "agent-skills",
+      "claude-skills": "agent-skills",
+      "skill": "agent-skills"
+    },
+    "stop": [
+      "ai",
+      "artificial-intelligence",
+      "awesome",
+      "awesome-list",
+      "hacktoberfest",
+      "open-source",
+      "opensource",
+      "tool",
+      "tools",
+      "app",
+      "project",
+      "demo",
+      "example",
+      "template",
+      "starter",
+      "boilerplate",
+      "free",
+      "chatgpt-api",
+      "generative-ai",
+      "genai"
+    ],
+    "keywords": {
+      "browser": "browser|playwright|puppeteer",
+      "database": "postgres|mysql|sqlite|database",
+      "memory": "memory|remember",
+      "code-review": "code review|reviewer",
+      "security": "security|scanner|vulnerab",
+      "testing": "\\btest|tdd|e2e",
+      "documentation": "documentation|\\bdocs\\b",
+      "kubernetes": "kubernetes|k8s",
+      "github": "github",
+      "slack": "slack",
+      "rag": "\\brag\\b|retrieval",
+      "orchestration": "orchestrat",
+      "multi-agent": "multi-agent|multiagent",
+      "acp": "agent client protocol|\\bacp\\b",
+      "a2a": "\\ba2a\\b|agent-to-agent",
+      "tmux": "tmux",
+      "worktrees": "worktree",
+      "observability": "observab|telemetry|tracing",
+      "local-first": "local-first|offline",
+      "self-hosted": "self-hosted|self hosted"
+    },
+    "minCount": 5,
+    "maxPerEntry": 12
+  }
+}

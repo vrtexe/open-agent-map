@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAgentMap: every AI agent tool, mapped by layer</title>
+<meta name="description" content="Search and filter about 117,000 AI agent tools: CLI agents, orchestrators, MCP servers, skills, plugins, frameworks and model infrastructure, ranked by usefulness.">
+<link rel="canonical" href="https://vrtexe.github.io/open-agent-map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenAgentMap">
+<meta property="og:title" content="OpenAgentMap: every AI agent tool, mapped by layer">
+<meta property="og:description" content="Search and filter about 117,000 AI agent tools: CLI agents, orchestrators, MCP servers, skills, plugins, frameworks and model infrastructure, ranked by usefulness.">
+<meta property="og:url" content="https://vrtexe.github.io/open-agent-map/">
+<meta property="og:image" content="https://vrtexe.github.io/open-agent-map/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {
+  var t = null
+  try { t = localStorage.getItem('open-agent-map-theme') } catch (e) {}
+  if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  document.documentElement.dataset.theme = t
+})()
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..800&family=Chivo:wght@400..700&family=Chivo+Mono:wght@400;500&display=swap">
+<style>
+/* Tokens. Light: taste-skill palette "cool-grey-cobalt"; dark: "blue-black-cornflower". Type: taste-skill "chivo" (Chivo with Chivo Mono, for developer and data tools). */
+:root {
+  --font-text: 'Chivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px;
+  --t-h1: clamp(32px, 2.2vw + 14px, 48px); --t-card: 20px; --t-body: 16px; --t-small: 14px; --t-label: 13px;
+  --nav: 72px; --gut: 48px; --wrap: 1360px;
+  --ease: cubic-bezier(.2, .8, .2, 1); --ease-enter: cubic-bezier(.22, 1, .36, 1);
+  --m-in: 150ms; --m-out: 120ms; --m-slide: 240ms;
+
+  color-scheme: light;
+  --bg: #dde3ec; --surface: #e8ecf2; --card: #ffffff; --ink: #0b0c0e; --muted: #4f5663;
+  --text: color-mix(in oklab, var(--ink) 86%, var(--card));
+  --accent: #1f2de6; --accent-ink: #ffffff;
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--card));
+  --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --ctl-line: #6b7384;
+  --hover: color-mix(in oklab, var(--ink) 4%, var(--card)); --chip: #eaf0fb; --chip-hover: #dbe5f8; --chip-top: #eef2f7; --chip-hi: rgba(255,255,255,.85); --chip-edge: #7e8aa3;
+  --excl: #b4123a; --excl-ink: #ffffff;
+  --shadow: 0 0 0 1px rgb(16 24 40 / .04), 0 1px 2px rgb(16 24 40 / .08), 0 4px 12px -2px rgb(16 24 40 / .08), 0 18px 40px -20px rgb(16 24 40 / .3);
+  --l-harness: oklch(.52 .16 250); --l-orchestration: oklch(.52 .12 205); --l-operating: oklch(.52 .13 160);
+  --l-integrations: oklch(.53 .13 128); --l-skills: oklch(.58 .14 80); --l-build: oklch(.56 .16 45); --l-infra: oklch(.55 .17 10);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #06080d; --surface: #252e42; --card: #1b2335; --ink: #e9edf3; --muted: #b0b8c6;
+  --accent: #5ab9fc; --accent-ink: #0a0d14;
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --ctl-line: #7a8499;
+  --hover: color-mix(in oklab, var(--ink) 5%, var(--card)); --chip: #34425f; --chip-hover: #415173; --chip-top: #43537a; --chip-hi: rgba(255,255,255,.10); --chip-edge: #6a7896;
+  --excl: #ff8aa0; --excl-ink: #0a0d14;
+  --text: color-mix(in oklab, var(--ink) 94%, var(--card));
+  --shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 1px 2px rgb(0 0 0 / .5), 0 18px 40px -18px rgb(0 0 0 / .8);
+  --l-harness: oklch(.76 .12 250); --l-orchestration: oklch(.78 .1 205); --l-operating: oklch(.78 .12 160);
+  --l-integrations: oklch(.8 .13 128); --l-skills: oklch(.83 .12 85); --l-build: oklch(.76 .13 50); --l-infra: oklch(.74 .14 10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--bg); scrollbar-color: color-mix(in oklab, var(--ink) 28%, transparent) transparent; }
+body {
+  font: 400 var(--t-body)/1.5 var(--font-text); color: var(--ink); background: var(--bg);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-variant-numeric: tabular-nums;
+}
+::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); color: var(--ink); }
+input { caret-color: var(--accent); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.skip-link { position: absolute; left: var(--gut); top: -60px; z-index: 30; padding: 10px 16px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.skip-link:focus { top: 14px; }
+
+/* ---------- header: the one fixed bar ---------- */
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: var(--s-5); height: var(--nav); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -.03em; flex: none; }
+.brand svg { width: 28px; height: 28px; }
+.search { position: relative; margin-bottom: var(--s-5); }
+.nav .wrap { justify-content: space-between; }
+.field {
+  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 16px;
+  border-radius: var(--r-md); background: var(--card); border: 1px solid var(--ctl-line);
+  transition: border-color var(--m-in) var(--ease), box-shadow 140ms var(--ease);
+}
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
+.field .icon { color: var(--muted); }
+.field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0; font-size: 16px; }
+.field input::placeholder { color: var(--muted); opacity: 1; }
+.field input::-webkit-search-cancel-button { display: none; }
+.kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--ctl-line); color: var(--muted); font: 500 13px/1 var(--font-mono); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--r-md);
+  background: var(--card); border: 1px solid var(--ctl-line); color: var(--ink);
+  transition: background-color var(--m-in) var(--ease), transform var(--m-in) var(--ease);
+}
+.icon-btn:hover { background: var(--hover); }
+.field .icon-btn { width: 32px; height: 32px; border-radius: var(--r-sm); border-color: transparent; background: transparent; color: var(--muted); }
+.field .icon-btn:hover { color: var(--ink); background: var(--hover); }
+:root[data-theme="dark"] .theme-dark, :root[data-theme="light"] .theme-light { display: none; }
+
+/* ---------- hero: the landscape, one mountain per layer ---------- */
+.hero { padding-block: var(--s-6) 0; }
+.hero__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-5) var(--s-7); }
+.hero h1 { margin: 0; font-size: var(--t-h1); line-height: 1.05; font-weight: 400; letter-spacing: -.04em; text-wrap: balance; }
+.hero h1.wordmark { font-family: "Archivo", var(--font-display, sans-serif); font-size: clamp(56px, 8vw, 104px); line-height: .9; font-weight: 760; letter-spacing: -.035em; font-variation-settings: "wdth" 125; }
+.wordmark span { color: var(--accent); }
+.tagline { margin: var(--s-4) 0 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; letter-spacing: -.015em; font-weight: 500; color: var(--ink); }
+.lead { margin: var(--s-4) 0 0; max-width: 68ch; font-size: 18px; line-height: 1.55; color: var(--text); text-wrap: pretty; }
+.lead b { font-weight: 600; color: var(--ink); }
+.built { margin: 0; color: var(--muted); font-size: var(--t-label); white-space: nowrap; }
+.range { position: relative; margin-top: var(--s-5); }
+.range svg { display: block; width: 100%; height: 128px; }
+.ridge { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 420ms var(--ease-enter); cursor: pointer; }
+.ridge path { fill: color-mix(in oklab, var(--c) 20%, var(--bg)); stroke: var(--c); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill var(--m-in) var(--ease); }
+.ridge:hover path { fill: color-mix(in oklab, var(--c) 34%, var(--bg)); }
+.ridge.is-on path { fill: color-mix(in oklab, var(--accent) 38%, var(--bg)); stroke: var(--accent); stroke-width: 2.5; }
+.ridge.is-off path { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 4 4; }
+.range__base { stroke: var(--line); }
+.peaks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: var(--s-3) 0 0; list-style: none; border-top: 1px solid var(--line); }
+.peak {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; padding: 8px 6px; border-radius: var(--r-md);
+  border: 1px solid transparent; background: transparent; text-align: center;
+  transition: background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease), color var(--m-in) var(--ease);
+}
+.peak:hover { background: var(--card); border-color: var(--ctl-line); }
+.peak__name { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; }
+.peak__n { color: var(--muted); font-size: var(--t-label); font-weight: 700; }
+.peak[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.peak[aria-pressed="true"] .peak__n { color: var(--accent-ink); }
+.peak[aria-pressed="true"] .dot { background: var(--accent-ink); }
+.peak.is-off .peak__name { text-decoration: line-through; color: var(--muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+
+/* ---------- the app: filters beside results ---------- */
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-6) var(--s-8); align-items: start; }
+.filters { position: sticky; top: calc(var(--nav) + var(--s-4)); max-height: calc(100vh - var(--nav) - var(--s-6)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; display: grid; gap: var(--s-2); padding: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.btn.filters__toggle { display: none; }
+.group { padding: var(--s-4) 0 var(--s-5); border-top: 1px solid var(--line); }
+.group:first-of-type { border-top: 0; padding-top: 0; }
+.group h2 { margin: 0 0 var(--s-3); font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.hint { margin: var(--s-2) 0 0; font-size: var(--t-label); color: var(--muted); }
+.link-btn { border: 0; background: none; padding: 2px 0; color: var(--accent); font-size: var(--t-label); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent); text-underline-offset: 3px; }
+.link-btn:hover { text-decoration-color: var(--accent); }
+
+.layers { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.layer { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 4px; }
+.opt {
+  display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--ctl-line); background: var(--card); text-align: left; font-size: var(--t-small); font-weight: 500;
+  transition: background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease), color var(--m-in) var(--ease);
+}
+.opt:hover { background: var(--hover); }
+.opt .n { margin-left: auto; color: var(--muted); font-size: var(--t-label); font-weight: 700; }
+.opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt[aria-pressed="true"] .n { color: var(--accent-ink); }
+.opt[aria-pressed="true"] .dot { background: var(--accent-ink); }
+.opt.is-zero:not([aria-pressed="true"]) { color: var(--muted); }
+.ex { display: grid; place-items: center; height: 100%; min-height: 36px; padding: 0; border-radius: var(--r-sm); border: 1px solid var(--ctl-line); background: var(--card); color: var(--muted); }
+.ex:hover { color: var(--ink); background: var(--hover); }
+.ex[aria-pressed="true"] { background: var(--excl); border-color: var(--excl); color: var(--excl-ink); }
+.layer.is-ex .opt { text-decoration: line-through; color: var(--muted); }
+.subs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 10px 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border-radius: var(--r-sm);
+  border: 1px solid var(--ctl-line); background: var(--card); font-size: var(--t-label); font-weight: 500; line-height: 1.2;
+  transition: background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease), color var(--m-in) var(--ease);
+}
+.chip:hover { background: var(--hover); }
+.chip .n { color: var(--muted); font-weight: 700; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip[aria-pressed="true"] .n { color: var(--accent-ink); }
+.chip.is-zero:not([aria-pressed="true"]) { color: var(--muted); }
+.chip--x .icon { width: 14px; height: 14px; }
+.radios { display: grid; gap: 4px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.seg .opt { justify-content: center; }
+
+.tagbox { position: relative; }
+.tagbox .field { height: 40px; border-radius: var(--r-sm); padding-left: 12px; }
+.tagbox .field input { font-size: 15px; }
+.suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 15; margin: 0; padding: 4px; list-style: none;
+  border-radius: var(--r-md); background: var(--card); border: 1px solid var(--ctl-line); box-shadow: var(--shadow); max-height: 320px; overflow: auto;
+}
+.suggest li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 0 10px; border-radius: 6px; font-size: var(--t-small); cursor: pointer; }
+.suggest li .n { color: var(--muted); font-size: var(--t-label); }
+.suggest li[aria-selected="true"], .suggest li:hover { background: var(--accent-soft); }
+.tagsel { margin-top: var(--s-3); }
+.sub-h { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-label); color: var(--muted); font-weight: 500; }
+
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; font-size: var(--t-small); font-weight: 500; text-align: left; }
+.switch__track { position: relative; width: 40px; height: 24px; border-radius: 999px; border: 1px solid var(--ctl-line); background: var(--card); flex: none; transition: background-color var(--m-in) var(--ease); }
+.switch__track::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform 180ms var(--ease), background-color var(--m-in) var(--ease); }
+.switch[aria-checked="true"] .switch__track { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked="true"] .switch__track::before { transform: translateX(16px); background: var(--accent-ink); }
+.switch .n { color: var(--muted); font-weight: 700; font-size: var(--t-label); margin-left: 6px; }
+
+/* ---------- results toolbar ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-bottom: var(--s-4); }
+.count { margin: 0 auto 0 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.count span { color: var(--muted); font-weight: 400; font-size: var(--t-small); letter-spacing: 0; margin-left: 8px; }
+.sort { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-label); color: var(--muted); font-weight: 500; }
+.sort select {
+  height: 40px; padding: 0 36px 0 12px; border-radius: var(--r-sm); border: 1px solid var(--ctl-line); background-color: var(--card);
+  color: var(--ink); font-size: var(--t-small); font-weight: 500; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%23808898' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 18px;
+}
+.tabs { position: relative; isolation: isolate; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--ctl-line); }
+.tabs__ind { position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 0; border-radius: 999px; background: var(--accent); transition: transform var(--m-slide) var(--ease); }
+.tab { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: var(--t-small); font-weight: 500; transition: color var(--m-in) var(--ease); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--accent-ink); }
+.tab .icon { width: 16px; height: 16px; }
+.active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 var(--s-4); }
+.active .chip { background: var(--accent-soft); border-color: color-mix(in oklab, var(--accent) 55%, var(--ctl-line)); }
+.active .chip.is-neg { background: color-mix(in oklab, var(--excl) 12%, var(--card)); border-color: var(--excl); }
+.active .link-btn { margin-left: 8px; }
+
+/* ---------- list ---------- */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 184px; gap: 6px 20px; padding: 20px 24px; border-top: 1px solid var(--line); transition: background-color var(--m-in) var(--ease); }
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--hover); }
+.av { width: 44px; height: 44px; border-radius: 10px; background: var(--surface); object-fit: cover; display: grid; place-items: center; font-weight: 600; font-size: 18px; color: var(--muted); border: 1px solid var(--line); }
+.r-main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.r-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.r-name { font-size: var(--t-card); font-weight: 700; letter-spacing: -.01em; text-decoration: none; overflow-wrap: anywhere; }
+.r-name:hover { text-decoration: underline; }
+.r-repo { font: 500 var(--t-label)/1.4 var(--font-mono); color: var(--ink); overflow-wrap: anywhere; }
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--surface); color: var(--ink); font-size: var(--t-label); font-weight: 500; white-space: nowrap; }
+.badge--inst { white-space: normal; height: auto; min-height: 24px; padding-block: 2px; background: color-mix(in oklab, var(--l-operating) 12%, var(--card)); color: var(--ink); }
+.badge--warn { background: color-mix(in oklab, var(--excl) 14%, var(--card)); color: var(--ink); }
+.r-desc { margin: 0; color: var(--text); font-size: var(--t-body); line-height: 1.5; max-width: 80ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.r-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--t-label); font-weight: 500; color: var(--ink); }
+.r-layer { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 500; }
+.r-layer .dot { width: 8px; height: 8px; }
+.r-layer em { font-style: normal; color: var(--ink); font-weight: 500; }
+.r-layer em::before { content: "· "; }
+.r-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.tag { min-height: 28px; padding: 2px 9px; border-radius: 6px; border: 1px solid var(--ctl-line); background: transparent; color: var(--ink); font-weight: 500; font-size: var(--t-label); transition: background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease); }
+.tag:hover { background: var(--accent-soft); border-color: var(--accent); }
+.tag[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.r-stats { display: grid; align-content: start; gap: 6px; justify-items: end; text-align: right; font-size: var(--t-label); font-weight: 500; color: var(--ink); }
+.r-stats b, .tile__stats b { font-weight: 700; color: var(--ink); font-size: 15px; }
+.u { color: var(--muted); font-weight: 400; }
+.stat { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stat .icon { width: 15px; height: 15px; }
+
+/* ---------- tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.tile { display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; padding: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); transition: transform 180ms var(--ease), border-color 180ms var(--ease); }
+.tile:hover { border-color: var(--ctl-line); }
+@media (hover: hover) and (pointer: fine) { .tile:hover { transform: translateY(-2px); } }
+.tile__head { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; }
+.tile__head > div { min-width: 0; display: grid; }
+.tile .r-name, .tile .r-repo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .r-desc { -webkit-line-clamp: 3; }
+.tile__body { display: grid; gap: 10px; align-content: start; }
+.tile__stats { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--t-label); font-weight: 500; color: var(--ink); }
+
+/* ---------- map ---------- */
+.map { position: relative; padding: var(--s-5); }
+.map svg { display: block; width: 100%; height: auto; }
+.map .grid-line { stroke: var(--line); }
+.map .axis { fill: var(--muted); font: 400 13px var(--font-text); }
+.map .mtn { fill: color-mix(in oklab, var(--c) 13%, var(--card)); stroke: color-mix(in oklab, var(--c) 60%, var(--card)); stroke-width: 1; }
+.map circle { fill: var(--c); fill-opacity: .78; stroke: var(--card); stroke-width: .8; cursor: pointer; }
+.map circle:hover, .map circle.is-hot { fill-opacity: 1; stroke: var(--ink); stroke-width: 1.5; }
+.map__labels { display: grid; margin-left: 9%; margin-right: 1.6%; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: var(--s-3); text-align: center; font-size: var(--t-label); color: var(--muted); }
+.map__labels b { display: block; color: var(--ink); font-weight: 700; font-size: var(--t-small); }
+.map__note { margin: var(--s-4) 0 0; font-size: var(--t-label); color: var(--muted); max-width: 90ch; }
+.tip { position: absolute; z-index: 5; width: 300px; padding: 14px 16px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--ctl-line); box-shadow: var(--shadow); pointer-events: none; font-size: var(--t-label); color: var(--muted); display: grid; gap: 6px; }
+.tip b { font-size: 15px; color: var(--ink); }
+.tip p { margin: 0; color: var(--text); font-size: var(--t-small); line-height: 1.45; }
+
+.more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: var(--s-5); font-size: var(--t-label); color: var(--muted); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: var(--r-md);
+  border: 1px solid var(--ctl-line); background: var(--card); color: var(--ink); font-size: var(--t-small); font-weight: 500;
+  transition: background-color var(--m-in) var(--ease), transform var(--m-in) var(--ease);
+}
+.btn:hover { background: var(--hover); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } .btn:active { transform: translateY(1px) scale(.985); } }
+.empty { padding: var(--s-7) var(--s-6); text-align: center; }
+.empty h3 { margin: 0 0 var(--s-2); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.empty p { margin: 0 auto var(--s-5); max-width: 56ch; color: var(--text); }
+.empty .chips { justify-content: center; }
+.loading { padding: var(--s-8) var(--s-6); text-align: center; color: var(--muted); }
+.foot { padding-block: var(--s-5) var(--s-7); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-label); }
+
+/* entrance: the hero's words arrive, then the range rises once */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__head > * { animation: rise 520ms var(--ease-enter) both; }
+  .hero__head > :nth-child(2) { animation-delay: 60ms; }
+  .range.is-rising .ridge { transform: scaleY(0) !important; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; animation: none !important; }
+}
+
+@media (max-width: 1100px) {
+  :root { --gut: 32px; }
+  .app { grid-template-columns: 260px minmax(0, 1fr); gap: var(--s-5); }
+  .row { grid-template-columns: 44px minmax(0, 1fr); }
+  .r-stats { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: start; text-align: left; gap: 6px 16px; }
+}
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .filters { position: static; max-height: none; overflow: visible; }
+  .btn.filters__toggle { display: inline-flex; justify-self: start; }
+  .filters.is-collapsed .group { display: none; }
+  .filters.is-collapsed { padding: 0; background: none; border: 0; box-shadow: none; }
+  .hero__head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  :root { --gut: 16px; --nav: auto; }
+  .nav .wrap { flex-wrap: wrap; gap: 10px var(--s-3); padding-block: 10px; }
+  .nav .theme { margin-left: auto; width: 40px; height: 40px; }
+  .search { order: 2; flex-basis: 100%; max-width: none; }
+  .field { height: 44px; }
+  .kbd { display: none; }
+  .hero { padding-top: var(--s-5); }
+  .hero h1.wordmark { font-size: clamp(28px, 8.6vw, 56px); }
+  .lead { font-size: 16px; }
+  .range { margin-top: var(--s-5); }
+  .range svg { height: 88px; }
+  .peaks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .peak { flex-direction: row; gap: 8px; padding: 6px 10px; border-color: var(--ctl-line); background: var(--card); }
+  .peak__name { font-size: var(--t-small); }
+  .row { grid-template-columns: 40px minmax(0, 1fr); padding: 16px; gap: 6px 12px; }
+  .av { width: 40px; height: 40px; }
+  .count { flex-basis: 100%; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .map { padding: var(--s-3); }
+  .map__labels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .picks__grid, .setup__grid { grid-template-columns: minmax(0, 1fr); }
+  .pick { padding: var(--s-4) var(--s-5); }
+  .tab { padding: 0 12px; }
+}
+
+/* Controls get their own fill so they stand out from the card they sit on. */
+/* Controls: a flat fill one clear step off the card they sit on. */
+.opt, .ex, .chip, .tag { background: var(--chip); border-color: var(--chip-edge); box-shadow: none; }
+.opt:hover, .ex:hover, .chip:hover, .tag:hover { background: var(--chip-hover); }
+.opt[aria-pressed="true"], .chip[aria-pressed="true"], .tag[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.ex[aria-pressed="true"] { background: var(--excl); border-color: var(--excl); }
+#f-inst[hidden] { display: none !important; }
+
+/* ---------- usefulness: score, reason, warning ---------- */
+.useful .u { margin-right: 2px; }
+.r-why { margin: 0; font-size: var(--t-label); line-height: 1.45; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge--note { gap: 6px; background: color-mix(in oklab, var(--l-skills) 20%, var(--card)); color: var(--ink); }
+.badge--note .icon { width: 14px; height: 14px; }
+
+/* ---------- picks above the results ---------- */
+.picks { margin-bottom: var(--s-5); }
+.picks__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 var(--s-3); }
+.picks__head h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.picks__head p { margin: 0; font-size: var(--t-label); color: var(--muted); }
+.picks__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.pick { display: grid; align-content: start; gap: 10px; padding: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); transition: transform 180ms var(--ease), border-color 180ms var(--ease); }
+.pick:hover { border-color: var(--ctl-line); }
+@media (hover: hover) and (pointer: fine) { .pick:hover { transform: translateY(-2px); } }
+.pick__sub { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-label); font-weight: 500; color: var(--ink); }
+.pick__sub .dot { width: 8px; height: 8px; }
+.pick__head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
+.pick__head > div { min-width: 0; display: grid; gap: 4px; }
+.pick .r-name { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--t-label); }
+.pick__meta b, .mini__score b { font-weight: 700; font-size: 15px; }
+.pick .r-why, .mini .r-why { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.av--sm { width: 40px; height: 40px; }
+.av--xs { width: 32px; height: 32px; border-radius: 8px; font-size: 14px; }
+
+/* ---------- for my setup ---------- */
+.setup__pick { padding: var(--s-5); }
+.setup__pick h3, .setup__layer h3 { margin: 0 0 var(--s-3); font-size: 17px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+.setup__layer { margin-top: var(--s-6); }
+.setup__layer > .hint { margin: 0; }
+.setup__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4); }
+.setup__sub { padding: var(--s-4) var(--s-5) var(--s-2); }
+.setup__sub h4 { margin: 0 0 4px; font-size: var(--t-small); font-weight: 600; }
+.minis { margin: 0; padding: 0; list-style: none; }
+.mini { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.mini:first-child { border-top: 0; }
+.mini__main { min-width: 0; display: grid; gap: 2px; }
+.mini__name { font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini__name:hover { text-decoration: underline; }
+.mini__form { font-size: var(--t-label); font-weight: 500; }
+.mini__score { display: grid; justify-items: end; font-size: var(--t-label); line-height: 1.2; }
+.mini .badge--note { justify-self: start; margin-top: 4px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M7 10h6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M15.5 12.4A6.5 6.5 0 0 1 7.6 4.5a6.5 6.5 0 1 0 7.9 7.9Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 20 20"><path d="M7 5.5h9M7 10h9M7 14.5h9M4 5.5h.01M4 10h.01M4 14.5h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="5" height="5" rx="1"/><rect x="11.5" y="3.5" width="5" height="5" rx="1"/><rect x="3.5" y="11.5" width="5" height="5" rx="1"/><rect x="11.5" y="11.5" width="5" height="5" rx="1"/></symbol>
+  <symbol id="i-map" viewBox="0 0 20 20"><path d="m2.5 16 5-9 3 5 2-3 5 7Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 3 2.1 4.4 4.8.6-3.5 3.3.9 4.7L10 13.7 5.7 16l.9-4.7L3.1 8l4.8-.6Z"/></symbol>
+  <symbol id="i-use" viewBox="0 0 20 20"><path d="M10 3.5v9m-3.5-3.5L10 12.5 13.5 9M4 16h12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 3.5 17 16H3Z"/><path d="M10 8.5v3.5M10 14.2h.01"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 20 20"><path d="M7.5 3v4M12.5 3v4M5.5 7h9v2.5a4.5 4.5 0 0 1-9 0ZM10 14v3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3.5 5h13M6 10h8M8.5 15h3"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#results">Skip to results</a>
+    <a class="brand" href="#" id="home" aria-label="OpenAgentMap, reset all filters">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 23 10 9l4 6 4-7 8 15Z" fill="var(--accent)"/><path d="M2 23h24" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      OpenAgentMap
+    </a>
+    <button class="icon-btn theme" type="button" id="theme" aria-label="Switch theme">
+      <svg class="icon theme-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon theme-light" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h" class="wordmark">OpenAgent<span>Map</span></h1>
+          <p class="tagline">Every AI agent tool, mapped by layer.</p>
+          <p class="lead" id="lead">Loading about 118,000 harnesses, orchestrators, MCP servers, skills, plugins, frameworks and model infrastructure.</p>
+        </div>
+        <p class="built" id="built"></p>
+      </div>
+      <div class="range is-rising" id="range">
+        <svg id="ridges" viewBox="0 0 1400 168" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <ul class="peaks" id="peaks" aria-label="Layers: choose one or more to filter"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap app">
+    <aside class="filters is-collapsed" id="filters" aria-label="Filters">
+      <button class="btn filters__toggle" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">
+        <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Show filters</span>
+      </button>
+      <section class="group" aria-labelledby="g-layer">
+        <h2 id="g-layer">Layer</h2>
+        <ul class="layers" id="f-layers"></ul>
+        <p class="hint">Pick a layer to see its sublayers. The circle button leaves a layer out.</p>
+      </section>
+      <section class="group" aria-labelledby="g-h">
+        <h2 id="g-h">Works with</h2>
+        <div class="chips" id="f-h"></div>
+      </section>
+      <section class="group" aria-labelledby="g-form">
+        <h2 id="g-form">Form</h2>
+        <div class="chips" id="f-form"></div>
+      </section>
+      <section class="group" aria-labelledby="g-tags">
+        <h2 id="g-tags">Tags</h2>
+        <div class="tagbox">
+          <label class="field" for="tag-in">
+            <span class="sr">Add a tag</span>
+            <input id="tag-in" type="text" role="combobox" aria-expanded="false" aria-controls="tag-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a tag, e.g. postgres">
+          </label>
+          <ul class="suggest" id="tag-list" role="listbox" aria-label="Matching tags" hidden></ul>
+        </div>
+        <div class="tagsel" id="tag-sel" hidden>
+          <div class="seg" role="group" aria-label="Tag matching" id="tag-mode">
+            <button class="opt" type="button" data-mode="all">Match all</button>
+            <button class="opt" type="button" data-mode="any">Match any</button>
+          </div>
+          <div class="chips" id="tag-chips" style="margin-top: 8px"></div>
+        </div>
+        <p class="sub-h">Common in these results</p>
+        <div class="chips" id="tag-top"></div>
+      </section>
+      <section class="group" aria-labelledby="g-status">
+        <h2 id="g-status">Status</h2>
+        <div class="radios" role="group" aria-labelledby="g-status" id="f-status"></div>
+      </section>
+      <section class="group" aria-labelledby="g-origin">
+        <h2 id="g-origin">Origin</h2>
+        <div class="radios" role="group" aria-labelledby="g-origin" id="f-origin"></div>
+        <div style="margin-top: 12px">
+          <button hidden class="switch" type="button" role="switch" aria-checked="false" id="f-inst">
+            <span>Installed here<span class="n" id="inst-n"></span></span><span class="switch__track" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <section id="results" aria-labelledby="count" tabindex="-1">
+      <div class="search" role="search">
+        <label class="field" for="q">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr">Search tools</span>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search name, repo, tag, description">
+          <button class="icon-btn" type="button" id="q-clear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <span class="kbd" aria-hidden="true">/</span>
+        </label>
+      </div>
+
+      <div class="bar">
+        <h2 class="count" id="count" aria-live="polite">Loading</h2>
+        <label class="sort">Sort
+          <select id="sort"></select>
+        </label>
+        <div class="tabs" role="tablist" aria-label="View" id="views">
+          <span class="tabs__ind" aria-hidden="true"></span>
+          <button class="tab" role="tab" type="button" data-view="list" aria-controls="out"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>List</span></button>
+          <button class="tab" role="tab" type="button" data-view="tiles" aria-controls="out"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Tiles</span></button>
+          <button class="tab" role="tab" type="button" data-view="map" aria-controls="out"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></button>
+          <button class="tab" role="tab" type="button" data-view="setup" aria-controls="out"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg><span>For my setup</span></button>
+        </div>
+      </div>
+      <div class="active" id="active" hidden></div>
+      <div id="out" role="tabpanel" aria-label="Results"><div class="panel loading">Loading the index…</div></div>
+    </section>
+  </div>
+  <footer class="wrap foot" id="foot"></footer>
+</main>
+
+<script>
+// Loads docs/data/meta.json and the row chunks in parallel, decodes them into row objects and starts the page.
+(async () => {
+  const status = document.getElementById('lead')
+  const show = (text) => { if (status) status.textContent = text }
+  try {
+    const meta = await (await fetch('data/meta.json')).json()
+    const F = meta.fields, D = meta.dict, at = (k, i) => (i == null ? null : D[k][i])
+    const parts = new Array(meta.chunks)
+    let loaded = 0
+    show(`Loading ${meta.total.toLocaleString('en')} tools…`)
+    await Promise.all(Array.from({ length: meta.chunks }, async (_, c) => {
+      parts[c] = await (await fetch(`data/rows-${String(c).padStart(2, '0')}.json`)).json()
+      loaded++
+      show(`Loading ${meta.total.toLocaleString('en')} tools… ${Math.round((loaded / meta.chunks) * 100)}%`)
+    }))
+    const rows = []
+    for (const part of parts) for (const a of part) {
+      const r = {}
+      F.forEach((k, i) => { r[k] = a[i] })
+      r.url = r.url || `https://github.com/${r.repo}`
+      r.layers = r.layers.map((i) => at('layers', i)); r.sub = r.sub.map((i) => at('sub', i)); r.harnesses = r.harnesses.map((i) => at('harnesses', i)); r.tags = r.tags.map((i) => at('tags', i))
+      r.form = at('form', r.form); r.license = at('license', r.license); r.status = at('status', r.status); r.origin = at('origin', r.origin)
+      r.installed = null
+      rows.push(r)
+    }
+    window.LIBRARY = { built: meta.built, layers: meta.layers, sources: meta.sources, installed: [], rows }
+    openAgentMap()
+  } catch (error) {
+    show(`The data did not load (${error.message}). Open this page through a web server, for example: node build/serve.mjs`)
+  }
+})()
+</script>
+<script>
+function openAgentMap() {
+(() => {
+'use strict'
+const L = window.LIBRARY
+const $ = (s) => document.querySelector(s)
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const nf = new Intl.NumberFormat('en')
+const fmt = (n) => n == null ? '' : n < 1000 ? String(n) : n < 1e6 ? (n / 1e3).toFixed(n < 1e4 ? 1 : 0).replace(/\.0$/, '') + 'k' : (n / 1e6).toFixed(n < 1e7 ? 1 : 0).replace(/\.0$/, '') + 'M'
+const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`
+
+const LAYERS = Object.keys(L.layers)
+const LAYER_LABEL = L.layers
+const H_LABEL = { 'claude-code': 'Claude Code', opencode: 'OpenCode', codex: 'Codex', 'gemini-cli': 'Gemini CLI', hermes: 'Hermes', pi: 'Pi', cursor: 'Cursor', vscode: 'VS Code', copilot: 'Copilot' }
+const HARN = Object.keys(H_LABEL)
+const F_LABEL = { cli: 'CLI', app: 'App', 'mcp-server': 'MCP server', skill: 'Skill', plugin: 'Plugin', extension: 'Extension', subagent: 'Subagent', library: 'Library' }
+const FORMS = Object.keys(F_LABEL)
+const SUB_LABEL = { cli: 'CLI', 'cloud-devops': 'Cloud and DevOps', 'dev-tools': 'Dev tools', 'search-web': 'Search and web', 'knowledge-docs': 'Knowledge and docs', 'data-analytics': 'Data analytics', 'design-media': 'Design and media', 'ai-models': 'AI models', 'frontend-design': 'Frontend and design', 'backend-api': 'Backend and API', 'testing-qa': 'Testing and QA', 'review-quality': 'Review and quality', 'docs-writing': 'Docs and writing', 'devops-cloud': 'DevOps and cloud', 'data-ml': 'Data and ML', 'product-business': 'Product and business', 'office-docs': 'Office docs', 'agent-workflow': 'Agent workflow', 'vector-data': 'Vector data', sdk: 'SDK' }
+const subLabel = (id) => SUB_LABEL[id] || id.charAt(0).toUpperCase() + id.slice(1).replace(/-/g, ' ')
+const STATUS = [['default', 'Hide archived and gone'], ['all', 'Everything'], ['archived', 'Archived only'], ['missing', 'Repository gone'], ['link', 'Not on GitHub']]
+const ORIGIN = [['all', 'Any origin'], ['curated', 'Curated lists'], ['discovered', 'Discovered']]
+const SORTS = [['best', 'Best match'], ['useful', 'Most useful'], ['activity', 'Activity'], ['stars', 'Stars'], ['use', 'Use'], ['changed', 'Recently changed'], ['name', 'Name']]
+const PAGE = 50
+
+// ---------- prepare rows once ----------
+const R = L.rows, N = R.length
+const nameL = new Array(N), repoL = new Array(N), descL = new Array(N), desc = new Array(N), tagsL = new Array(N)
+const lmask = new Uint8Array(N), hmask = new Uint16Array(N), formI = new Int8Array(N), statusC = new Uint8Array(N), originC = new Uint8Array(N), inst = new Uint8Array(N)
+const useV = new Float64Array(N), starsV = new Float64Array(N), scoreV = new Float64Array(N)
+const subI = new Array(N), tagI = new Array(N)
+const SUBS = [], subIndex = new Map(), TAGS = [], tagIndex = new Map()
+const ST = { active: 0, stale: 0, archived: 1, missing: 2, link: 3 }
+const BADGE = /^\s*`?\s*⭐\s*[\d.,]+\s*[kKmM]?\s*`?\s*[—–-]+\s*/u
+for (let i = 0; i < N; i++) {
+  const r = R[i]
+  nameL[i] = (r.name || '').toLowerCase()
+  repoL[i] = r.repo ? r.repo.split('/').pop().toLowerCase() : ''
+  desc[i] = (r.description || '').replace(BADGE, '')
+  descL[i] = desc[i].toLowerCase()
+  tagsL[i] = (r.tags || []).map((t) => t.toLowerCase())
+  let m = 0; for (const l of r.layers || []) { const k = LAYERS.indexOf(l); if (k >= 0) m |= 1 << k } lmask[i] = m
+  let h = 0; for (const x of r.harnesses || []) { const k = HARN.indexOf(x); if (k >= 0) h |= 1 << k } hmask[i] = h
+  formI[i] = FORMS.indexOf(r.form)
+  statusC[i] = ST[r.status] ?? 0
+  originC[i] = r.origin === 'discovered' ? 1 : 0
+  inst[i] = r.installed ? 1 : 0
+  useV[i] = r.uses ?? r.downloads ?? -1
+  starsV[i] = r.stars ?? -1
+  scoreV[i] = r.score ?? -1
+  const s = []; for (const x of r.sub || []) { let k = subIndex.get(x); if (k == null) { k = SUBS.length; SUBS.push(x); subIndex.set(x, k) } s.push(k) } subI[i] = s
+  const t = []; for (const x of tagsL[i]) { let k = tagIndex.get(x); if (k == null) { k = TAGS.length; TAGS.push(x); tagIndex.set(x, k) } t.push(k) } tagI[i] = t
+}
+const tagTotal = new Int32Array(TAGS.length); for (let i = 0; i < N; i++) for (const k of tagI[i]) tagTotal[k]++
+const tagsByTotal = TAGS.map((t, k) => k).sort((a, b) => tagTotal[b] - tagTotal[a])
+const installedTotal = inst.reduce((n, v) => n + v, 0)
+const builtDate = new Date(L.built)
+
+// global orders, built on first use; filtering then walks one in order instead of sorting
+const orders = {}
+const starCmp = (a, b) => {
+  const sa = starsV[a], sb = starsV[b]
+  if ((sa >= 0) !== (sb >= 0)) return sa >= 0 ? -1 : 1
+  if (sa >= 0) return sb - sa
+  return (R[b].repoStars ?? -1) - (R[a].repoStars ?? -1)
+}
+const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true })
+function order(key) {
+  if (orders[key]) return orders[key]
+  const o = Int32Array.from({ length: N }, (_, i) => i)
+  if (key === 'stars') o.sort(starCmp)
+  // Most useful: the score, ties by activity, then stars.
+  else if (key === 'useful') o.sort((a, b) => (scoreV[b] - scoreV[a]) || ((R[b].openrank ?? -1) - (R[a].openrank ?? -1)) || starCmp(a, b))
+  // Activity: OpenRank first; entries OpenDigger does not score follow, by stars.
+  else if (key === 'activity') o.sort((a, b) => ((R[b].openrank ?? -1) - (R[a].openrank ?? -1)) || starCmp(a, b))
+  else if (key === 'use') o.sort((a, b) => useV[b] - useV[a] || starCmp(a, b))
+  else if (key === 'changed') o.sort((a, b) => (R[b].pushed || '').localeCompare(R[a].pushed || '') || starCmp(a, b))
+  else o.sort((a, b) => collator.compare(R[a].name || '', R[b].name || ''))
+  return (orders[key] = o)
+}
+
+// ---------- search: exact 4, starts-with 3, whole word 2, contains 1, times the field weight ----------
+const isW = (c) => (c >= 48 && c <= 57) || (c >= 97 && c <= 122) || c > 127
+function lvl(s, w) {
+  if (!s) return 0
+  let i = s.indexOf(w)
+  if (i < 0) return 0
+  if (s.length === w.length) return 4
+  if (i === 0) return 3
+  while (i >= 0) {
+    const e = i + w.length
+    if (!isW(s.charCodeAt(i - 1)) && (e >= s.length || !isW(s.charCodeAt(e)))) return 2
+    i = s.indexOf(w, i + 1)
+  }
+  return 1
+}
+const score = new Float32Array(N)
+let searchCache = { q: '', idx: null }
+function runSearch(q) {
+  if (!q) return null
+  if (q === searchCache.q) return searchCache.idx
+  const words = q.split(/\s+/).filter(Boolean)
+  // typing on: the new query only narrows the previous one, so scan its hits only
+  const from = searchCache.idx && searchCache.q && q.startsWith(searchCache.q) ? searchCache.idx : null
+  const out = []
+  const scan = (i) => {
+    let sum = 0
+    for (const w of words) {
+      let t = 0
+      for (const tg of tagsL[i]) { const v = lvl(tg, w); if (v > t) t = v; if (t === 4) break }
+      const s = 10 * lvl(nameL[i], w) + 6 * lvl(repoL[i], w) + 4 * t + lvl(descL[i], w)
+      if (!s) return
+      sum += s
+    }
+    score[i] = sum; out.push(i)
+  }
+  if (from) for (const i of from) scan(i)
+  else for (let i = 0; i < N; i++) scan(i)
+  searchCache = { q, idx: out }
+  return out
+}
+
+// ---------- state, kept in the URL hash ----------
+const DEF = () => ({ for: 'claude-code', q: '', sort: '', view: 'list', inc: 0, exc: 0, subs: [], h: 0, form: [], tags: [], tm: 'all', st: 'default', o: 'all', inst: false })
+let S = DEF()
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1)), s = DEF()
+  const bits = (v, list) => (v || '').split(',').reduce((m, x) => { const k = list.indexOf(x); return k >= 0 ? m | 1 << k : m }, 0)
+  s.q = p.get('q') || ''
+  s.sort = SORTS.some(([k]) => k === p.get('sort')) ? p.get('sort') : ''
+  s.view = ['list', 'tiles', 'map', 'setup'].includes(p.get('view')) ? p.get('view') : 'list'
+  if (HARN.includes(p.get('for'))) s.for = p.get('for')
+  s.inc = bits(p.get('layer'), LAYERS); s.exc = bits(p.get('not'), LAYERS) & ~s.inc
+  s.subs = (p.get('sub') || '').split(',').filter((x) => subIndex.has(x))
+  s.h = bits(p.get('with'), HARN)
+  s.form = (p.get('form') || '').split(',').filter((x) => FORMS.includes(x))
+  s.tags = (p.get('tags') || '').split(',').map((x) => x.trim().toLowerCase()).filter((x) => tagIndex.has(x))
+  s.tm = p.get('match') === 'any' ? 'any' : 'all'
+  s.st = STATUS.some(([k]) => k === p.get('status')) ? p.get('status') : 'default'
+  s.o = ORIGIN.some(([k]) => k === p.get('origin')) ? p.get('origin') : 'all'
+  s.inst = p.get('installed') === '1'
+  return s
+}
+function writeHash() {
+  const p = new URLSearchParams(), list = (m, keys) => keys.filter((_, k) => m & 1 << k).join(',')
+  if (S.q) p.set('q', S.q)
+  if (S.sort) p.set('sort', S.sort)
+  if (S.view !== 'list') p.set('view', S.view)
+  if (S.view === 'setup') p.set('for', S.for)
+  if (S.inc) p.set('layer', list(S.inc, LAYERS))
+  if (S.exc) p.set('not', list(S.exc, LAYERS))
+  if (S.subs.length) p.set('sub', S.subs.join(','))
+  if (S.h) p.set('with', list(S.h, HARN))
+  if (S.form.length) p.set('form', S.form.join(','))
+  if (S.tags.length) p.set('tags', S.tags.join(','))
+  if (S.tm === 'any') p.set('match', 'any')
+  if (S.st !== 'default') p.set('status', S.st)
+  if (S.o !== 'all') p.set('origin', S.o)
+  if (S.inst) p.set('installed', '1')
+  const h = p.toString()
+  if (h !== location.hash.slice(1)) history.replaceState(null, '', h ? '#' + h : location.pathname + location.search)
+}
+const sortKey = () => S.sort === 'best' && !S.q.trim() ? 'useful' : S.sort || (S.q.trim() ? 'best' : 'useful')
+
+// ---------- filter and count in one pass; a facet's counts ignore its own filter ----------
+const G = { q: 1, layer: 2, sub: 4, h: 8, form: 16, tags: 32, st: 64, o: 128, inst: 256 }
+const statusOk = { default: (c) => c === 0 || c === 3, all: () => true, archived: (c) => c === 1, missing: (c) => c === 2, link: (c) => c === 3 }
+const ok = new Uint8Array(N), inQ = new Uint8Array(N)
+let C = null, total = 0, shown = PAGE
+function compute() {
+  const hits = runSearch(S.q.trim().toLowerCase())
+  if (hits) { inQ.fill(0); for (const i of hits) inQ[i] = 1 } else inQ.fill(1)
+  const subSel = new Set(S.subs.map((x) => subIndex.get(x)))
+  const formSel = S.form.map((x) => FORMS.indexOf(x))
+  const tagSel = S.tags.map((x) => tagIndex.get(x))
+  const stOk = statusOk[S.st]
+  const c = {
+    layer: new Int32Array(LAYERS.length), sub: new Int32Array(SUBS.length), h: new Int32Array(HARN.length), form: new Int32Array(FORMS.length),
+    tags: new Int32Array(TAGS.length), st: Object.fromEntries(STATUS.map(([k]) => [k, 0])), o: { all: 0, curated: 0, discovered: 0 }, inst: 0,
+  }
+  total = 0
+  for (let i = 0; i < N; i++) {
+    let f = 0
+    if (!inQ[i]) f |= G.q
+    const lm = lmask[i]
+    if ((S.inc && !(lm & S.inc)) || (lm & S.exc)) f |= G.layer
+    if (subSel.size && !subI[i].some((k) => subSel.has(k))) f |= G.sub
+    if (S.h && !(hmask[i] & S.h)) f |= G.h
+    if (formSel.length && !formSel.includes(formI[i])) f |= G.form
+    if (tagSel.length) {
+      const t = tagI[i]
+      if (S.tm === 'all' ? !tagSel.every((k) => t.includes(k)) : !tagSel.some((k) => t.includes(k))) f |= G.tags
+    }
+    if (!stOk(statusC[i])) f |= G.st
+    if ((S.o === 'curated' && originC[i]) || (S.o === 'discovered' && !originC[i])) f |= G.o
+    if (S.inst && !inst[i]) f |= G.inst
+    ok[i] = f === 0 ? 1 : 0
+    if (f === 0) { total++; for (const k of tagI[i]) c.tags[k]++ }
+    if ((f & ~G.layer) === 0) for (let k = 0; k < LAYERS.length; k++) if (lm & 1 << k) c.layer[k]++
+    if ((f & ~G.sub) === 0) for (const k of subI[i]) c.sub[k]++
+    if ((f & ~G.h) === 0) for (let k = 0; k < HARN.length; k++) if (hmask[i] & 1 << k) c.h[k]++
+    if ((f & ~G.form) === 0 && formI[i] >= 0) c.form[formI[i]]++
+    if ((f & ~G.st) === 0) { const s = statusC[i]; c.st.all++; if (s === 0 || s === 3) c.st.default++; if (s === 1) c.st.archived++; if (s === 2) c.st.missing++; if (s === 3) c.st.link++ }
+    if ((f & ~G.o) === 0) { c.o.all++; c.o[originC[i] ? 'discovered' : 'curated']++ }
+    if ((f & ~G.inst) === 0 && inst[i]) c.inst++
+  }
+  C = c
+}
+function resultIndices(limit) {
+  const out = [], key = sortKey()
+  if (key === 'best') {
+    for (const i of searchCache.idx || []) if (ok[i]) out.push(i)
+    out.sort((a, b) => score[b] - score[a] || starCmp(a, b) || useV[b] - useV[a])
+    return out.slice(0, limit)
+  }
+  const o = order(key)
+  for (let j = 0; j < N && out.length < limit; j++) if (ok[o[j]]) out.push(o[j])
+  return out
+}
+
+// ---------- rendering ----------
+const ago = (d) => {
+  if (!d) return ''
+  const days = Math.max(0, Math.round((builtDate - new Date(d)) / 864e5))
+  if (days < 1) return 'today'
+  if (days < 45) return days === 1 ? 'yesterday' : `${days} days ago`
+  if (days < 365) return `${Math.round(days / 30.4)} months ago`
+  const y = Math.round(days / 365); return y === 1 ? 'a year ago' : `${y} years ago`
+}
+const avatar = (r) => {
+  const owner = r.repo ? r.repo.split('/')[0] : null
+  const letter = esc((r.name || '?').replace(/^[^\p{L}\p{N}]+/u, '').charAt(0).toUpperCase() || '?')
+  return owner ? `<img class="av" src="https://github.com/${encodeURIComponent(owner)}.png?size=88" alt="" loading="lazy" width="44" height="44" data-letter="${letter}">` : `<span class="av" aria-hidden="true">${letter}</span>`
+}
+const starsHtml = (r) => r.stars != null ? `<span class="stat">${icon('star')}<b>${fmt(r.stars)}</b><span class="u">stars</span></span>`
+  : r.repoStars != null ? `<span class="stat" title="Stars of the parent repository">${icon('star')}<b>${fmt(r.repoStars)}</b><span class="u">repo stars</span></span>` : ''
+const useHtml = (r) => r.uses != null ? `<span class="stat">${icon('use')}<b>${fmt(r.uses)}</b><span class="u">installs</span></span>`
+  : r.downloads != null ? `<span class="stat">${icon('use')}<b>${fmt(r.downloads)}</b><span class="u">downloads a month</span></span>` : ''
+const layersHtml = (r) => (r.layers || []).map((l) => {
+  const subs = (r.sub || []).filter((x) => x.startsWith(l + '/')).map((x) => subLabel(x.split('/')[1]))
+  return `<span class="r-layer"><span class="dot" style="--c: var(--l-${l})"></span>${esc(LAYER_LABEL[l])}${subs.length ? ` <em>${esc(subs.join(', '))}</em>` : ''}</span>`
+}).join('')
+const harnHtml = (r) => (r.harnesses || []).length ? `<span>Works with ${esc(r.harnesses.map((h) => H_LABEL[h] || h).join(', '))}</span>` : ''
+const tagsHtml = (r, max) => (r.tags || []).slice(0, max).map((t) => `<button class="tag" type="button" data-tag="${esc(t.toLowerCase())}" aria-pressed="${S.tags.includes(t.toLowerCase())}">${esc(t)}</button>`).join('')
+const statusBadge = (r) => r.status === 'archived' ? '<span class="badge badge--warn">Archived</span>' : r.status === 'missing' ? '<span class="badge badge--warn">Repository gone</span>' : r.status === 'link' ? '<span class="badge">Not on GitHub</span>' : ''
+const instBadge = (r) => r.installed ? `<span class="badge badge--inst">Installed here: ${esc(r.installed)}</span>` : ''
+const FAR_AHEAD = /,?\s*stars far ahead of activity/
+const usefulHtml = (r) => r.score != null ? `<span class="stat useful"><span class="u">Useful</span><b>${r.score}</b></span>` : ''
+const whyText = (r) => (r.why || '').replace(FAR_AHEAD, '').trim()
+const whyHtml = (r) => whyText(r) ? `<p class="r-why" title="${esc(whyText(r))}">${esc(whyText(r))}</p>` : ''
+const warnBadge = (r) => FAR_AHEAD.test(r.why || '') ? `<span class="badge badge--note" title="Its stars are far ahead of its activity; check that it is still worked on">${icon('alert')}Stars ahead of activity</span>` : ''
+const changed = (r) => r.pushed ? `<span class="stat">${icon('clock')}Changed ${ago(r.pushed)}</span>` : ''
+
+function rowHtml(i) {
+  const r = R[i]
+  return `<li class="row">${avatar(r)}<div class="r-main">
+    <div class="r-title"><a class="r-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.repo ? `<span class="r-repo">${esc(r.repo)}</span>` : ''}${r.form ? `<span class="badge">${esc(F_LABEL[r.form] || r.form)}</span>` : ''}${statusBadge(r)}${warnBadge(r)}${instBadge(r)}</div>
+    ${desc[i] ? `<p class="r-desc">${esc(desc[i])}</p>` : ''}
+    <div class="r-meta">${layersHtml(r)}${harnHtml(r)}</div>
+    ${whyHtml(r)}
+    ${(r.tags || []).length ? `<div class="r-tags">${tagsHtml(r, 6)}</div>` : ''}
+  </div><div class="r-stats">${usefulHtml(r)}${starsHtml(r)}${useHtml(r)}${changed(r)}${r.license ? `<span>${esc(r.license)}</span>` : ''}</div></li>`
+}
+function tileHtml(i) {
+  const r = R[i]
+  return `<li class="tile"><div class="tile__head">${avatar(r)}<div><a class="r-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a><span class="r-repo">${esc(r.repo || '')}</span></div></div>
+    <div class="r-meta">${r.form ? `<span class="badge">${esc(F_LABEL[r.form] || r.form)}</span>` : ''}${layersHtml(r)}${statusBadge(r)}${warnBadge(r)}${instBadge(r)}</div>
+    <div class="tile__body">${desc[i] ? `<p class="r-desc">${esc(desc[i])}</p>` : ''}${whyHtml(r)}${harnHtml(r) ? `<div class="r-meta">${harnHtml(r)}</div>` : ''}${(r.tags || []).length ? `<div class="r-tags">${tagsHtml(r, 5)}</div>` : ''}</div>
+    <div class="tile__stats">${usefulHtml(r)}${starsHtml(r)}${useHtml(r)}${changed(r)}${r.license ? `<span>${esc(r.license)}</span>` : ''}</div></li>`
+}
+
+// picks: the top 3 results by usefulness, or with exactly one layer and no sublayer the best entry of each sublayer
+function pickHtml(i, sub) {
+  const r = R[i]
+  return `<li class="pick">${sub ? `<span class="pick__sub"><span class="dot" style="--c: var(--l-${sub[0]})"></span>${esc(sub[1])}</span>` : ''}<div class="pick__head">${avatar(r).replace('class="av"', 'class="av av--sm"')}<div><a class="r-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a><span class="pick__meta">${r.form ? `<span class="badge">${esc(F_LABEL[r.form] || r.form)}</span>` : ''}${usefulHtml(r)}</span></div></div>${warnBadge(r)}${whyHtml(r)}</li>`
+}
+function picksHtml() {
+  if (!total || (!S.q.trim() && !activeCount())) return ''
+  const o = order('useful'), head = (h, note) => `<div class="picks__head"><h3>${h}</h3><p>${note}</p></div>`
+  if (S.inc && !(S.inc & (S.inc - 1)) && !S.subs.length) {
+    const l = LAYERS[Math.log2(S.inc)]
+    const subs = SUBS.map((_, j) => j).filter((j) => SUBS[j].startsWith(l + '/') && C.sub[j]).sort((a, b) => C.sub[b] - C.sub[a]).slice(0, 8)
+    const want = new Set(subs), best = new Map()
+    for (let j = 0; j < N && best.size < want.size; j++) { const i = o[j]; if (ok[i]) for (const k of subI[i]) if (want.has(k) && !best.has(k)) { best.set(k, i); break } }
+    const cards = subs.filter((k) => best.has(k)).map((k) => pickHtml(best.get(k), [l, subLabel(SUBS[k].split('/')[1])]))
+    return cards.length ? `<section class="picks" aria-label="Best per sublayer">${head('Best per sublayer', `The most useful ${esc(LAYER_LABEL[l])} entry in each sublayer`)}<ul class="picks__grid">${cards.join('')}</ul></section>` : ''
+  }
+  const top = []
+  for (let j = 0; j < N && top.length < 3; j++) if (ok[o[j]]) top.push(o[j])
+  return `<section class="picks" aria-label="Picks">${head('Picks', 'The three most useful of these results')}<ul class="picks__grid">${top.map((i) => pickHtml(i)).join('')}</ul></section>`
+}
+
+// for my setup: per layer and sublayer, the 3 most useful entries that work with one harness, each entry once per layer;
+// MCP servers and skills count for every harness, since they work with any compatible client
+const SETUP_LAYERS = ['harness', 'orchestration', 'operating', 'integrations', 'skills', 'build']
+function miniHtml(i) {
+  const r = R[i]
+  return `<li class="mini">${avatar(r).replace('class="av"', 'class="av av--xs"')}<div class="mini__main"><a class="mini__name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.form ? `<span class="mini__form">${esc(F_LABEL[r.form] || r.form)}</span>` : ''}${whyHtml(r)}${warnBadge(r)}</div>${r.score != null ? `<span class="mini__score"><b>${r.score}</b><span class="u">useful</span></span>` : ''}</li>`
+}
+function renderSetup() {
+  const hb = 1 << HARN.indexOf(S.for), o = order('useful'), layerOf = SUBS.map((x) => x.split('/')[0]), picks = SUBS.map(() => []), placed = new Set()
+  for (let j = 0; j < N; j++) {
+    const i = o[j]
+    if (!ok[i]) continue
+    const any = R[i].form === 'mcp-server' || R[i].form === 'skill'
+    for (const k of subI[i]) {
+      const key = layerOf[k] + i
+      if (picks[k].length < 3 && !placed.has(key) && (hmask[i] & hb || any)) { picks[k].push(i); placed.add(key) }
+    }
+  }
+  const h = esc(H_LABEL[S.for])
+  const layers = SETUP_LAYERS.map((l) => {
+    const subs = SUBS.map((_, k) => k).filter((k) => layerOf[k] === l && picks[k].length).sort((a, b) => scoreV[picks[b][0]] - scoreV[picks[a][0]])
+    const title = `<h3 id="sl-${l}"><span class="dot" style="--c: var(--l-${l})"></span>${esc(LAYER_LABEL[l])}</h3>`
+    if (!subs.length) return `<section class="setup__layer" aria-labelledby="sl-${l}">${title}<p class="hint">Nothing here works with ${h} under your current filters.</p></section>`
+    return `<section class="setup__layer" aria-labelledby="sl-${l}">${title}<div class="setup__grid">${subs.map((k) => `<section class="panel setup__sub"><h4>${esc(subLabel(SUBS[k].split('/')[1]))}</h4><ol class="minis">${picks[k].map(miniHtml).join('')}</ol></section>`).join('')}</div></section>`
+  }).join('')
+  out.innerHTML = `<div class="panel setup__pick"><h3 id="setup-h">Your harness</h3><div class="chips" role="group" aria-labelledby="setup-h">${HARN.map((x) => `<button class="chip" type="button" data-for="${x}" ${pressed(S.for === x)}>${esc(H_LABEL[x])}</button>`).join('')}</div><p class="hint">The three most useful entries per sublayer that work with ${h}. MCP servers and skills count for every harness, since they work with any compatible client. Your other filters still apply.</p></div>${layers}`
+}
+
+const out = $('#out')
+function renderResults() {
+  const n = total
+  $('#count').innerHTML = `${nf.format(n)} ${n === 1 ? 'tool' : 'tools'}<span>${S.q.trim() ? `for “${esc(S.q.trim())}”` : 'match these filters'}</span>`
+  if (!n) return renderEmpty()
+  if (S.view === 'setup') return renderSetup()
+  if (S.view === 'map') return renderMap()
+  const list = resultIndices(shown)
+  const body = S.view === 'tiles' ? `<ul class="tiles">${list.map(tileHtml).join('')}</ul>` : `<div class="panel"><ol class="rows">${list.map(rowHtml).join('')}</ol></div>`
+  const more = list.length < n ? `<div class="more"><button class="btn" type="button" id="more">Show ${nf.format(Math.min(PAGE, n - list.length))} more</button><span>Showing ${nf.format(list.length)} of ${nf.format(n)}</span></div>` : `<div class="more"><span>All ${nf.format(n)} shown</span></div>`
+  out.innerHTML = picksHtml() + body + more
+}
+function renderEmpty() {
+  const acts = []
+  if (S.q.trim()) acts.push(['q', `Clear the search “${S.q.trim()}”`])
+  if (S.tags.length > 1 && S.tm === 'all') acts.push(['tm', 'Match any tag instead of all'])
+  for (const t of S.tags) acts.push(['tag:' + t, `Remove tag ${t}`])
+  if (S.inc || S.exc || S.subs.length) acts.push(['layers', 'Any layer'])
+  if (S.h) acts.push(['harness', 'Any harness'])
+  if (S.form.length) acts.push(['forms', 'Any form'])
+  if (S.st !== 'all') acts.push(['st', S.st === 'default' ? 'Include archived and gone' : 'Any status'])
+  if (S.o !== 'all') acts.push(['o', 'Any origin'])
+  if (S.inst) acts.push(['inst', 'Not only installed'])
+  out.innerHTML = `<div class="panel empty"><h3>No tool matches all of this</h3><p>Every search word has to appear in a name, repository, tag or description, and every filter has to hold at once. Loosen one of these to see more:</p><div class="chips">${acts.map(([k, t]) => `<button class="chip" type="button" data-widen="${esc(k)}">${esc(t)}</button>`).join('')}<button class="chip" type="button" data-widen="all">Start over</button></div></div>`
+}
+
+// map: one mountain per layer, height by stars (log), dot size by use
+const MAP_MAX = 2000
+function renderMap() {
+  const list = [], o = order('stars')
+  let skipped = 0
+  for (let j = 0; j < N && list.length < MAP_MAX; j++) {
+    const i = o[j]
+    if (!ok[i]) continue
+    if ((R[i].stars ?? R[i].repoStars) == null) { skipped++; continue }
+    list.push(i)
+  }
+  const W = 1000, H = 460, top = 24, base = H - 8, left = 72, n = LAYERS.length, col = (W - left) / (n + .26)
+  let maxRaw = 10, minRaw = Infinity, maxU = 1
+  for (const i of list) { const s = R[i].stars ?? R[i].repoStars; if (s > maxRaw) maxRaw = s; if (s < minRaw) minRaw = s; if (useV[i] > maxU) maxU = useV[i] }
+  const lo = Math.log10(Math.min(minRaw, maxRaw / 10) + 1), span = Math.log10(maxRaw + 1) - lo, lu = Math.log10(maxU + 1)
+  const yOf = (s) => base - ((Math.log10(s + 1) - lo) / span) * (base - top)
+  const ticks = [1, 10, 100, 1e3, 1e4, 1e5, 1e6].filter((t) => Math.log10(t + 1) > lo && Math.log10(t + 1) <= lo + span)
+  const peak = new Array(n).fill(base - 20), cnt = new Array(n).fill(0), w = col * .62
+  const placed = []
+  for (const i of list) {
+    const m = lmask[i]; let k = 0; while (k < n && !(m & 1 << k)) k++
+    if (k === n) continue
+    const y = yOf(R[i].stars ?? R[i].repoStars)
+    if (y - 10 < peak[k]) peak[k] = y - 10
+    cnt[k]++
+    placed.push([i, k, y])
+  }
+  // each dot sits inside its own mountain: the higher it is, the closer to the ridge line
+  const dots = placed.map(([i, k, y]) => {
+    const j = Math.sin(i * 12.9898) * 43758.5453, rnd = (j - Math.floor(j)) * 2 - 1
+    const x = left + col * (k + .63) + rnd * w * .92 * (y - peak[k]) / (base - peak[k])
+    const r = 2.2 + 6 * Math.sqrt(useV[i] > 0 ? Math.log10(useV[i] + 1) / lu : 0)
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" style="--c: var(--l-${LAYERS[k]})" data-i="${i}"/>`
+  })
+  const mtns = LAYERS.map((l, k) => {
+    const cx = left + col * (k + .63)
+    return `<path class="mtn" style="--c: var(--l-${l})" d="M${cx - w} ${base} L${cx} ${peak[k]} L${cx + w} ${base} Z"/>`
+  }).join('')
+  const grid = ticks.map((t) => `<line class="grid-line" x1="0" x2="${W}" y1="${yOf(t)}" y2="${yOf(t)}"/><text class="axis" x="0" y="${yOf(t) - 6}">${fmt(t)} stars</text>`).join('')
+  out.innerHTML = picksHtml() + `<div class="panel map" id="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Landscape of the ${list.length} most-starred results, one mountain per layer">${grid}${mtns}${dots.join('')}<line class="grid-line" x1="0" x2="${W}" y1="${base}" y2="${base}"/></svg>
+    <div class="map__labels">${LAYERS.map((l, k) => `<span><b>${esc(LAYER_LABEL[l])}</b>${nf.format(cnt[k])} shown</span>`).join('')}</div>
+    <p class="map__note">The ${nf.format(list.length)} most-starred of ${nf.format(total)} results, each on its first layer. Height is stars on a log scale; dot size is use.${skipped ? ` ${nf.format(skipped)} results without stars are left out.` : ''} Hover a dot for details and click it to open the tool; the list view holds every result.</p>
+    <div class="tip" id="tip" hidden></div></div>`
+}
+function showTip(e) {
+  const c = e.target.closest('circle'), tip = $('#tip')
+  if (!tip) return
+  const hot = document.querySelector('.map circle.is-hot'); if (hot && hot !== c) hot.classList.remove('is-hot')
+  if (!c) { tip.hidden = true; return }
+  c.classList.add('is-hot')
+  const i = +c.dataset.i, r = R[i], box = $('#map').getBoundingClientRect(), cb = c.getBoundingClientRect()
+  tip.innerHTML = `<b>${esc(r.name)}</b>${r.repo ? `<span class="r-repo">${esc(r.repo)}</span>` : ''}<span>${esc(F_LABEL[r.form] || '')}${r.layers?.length ? ' · ' + esc(r.layers.map((l) => LAYER_LABEL[l]).join(', ')) : ''}</span>${desc[i] ? `<p>${esc(desc[i].slice(0, 180))}${desc[i].length > 180 ? '…' : ''}</p>` : ''}<span>${r.stars != null ? fmt(r.stars) + ' stars' : fmt(r.repoStars) + ' repo stars'}${useV[i] >= 0 ? ' · ' + fmt(useV[i]) + (r.uses != null ? ' installs' : ' downloads a month') : ''}${r.pushed ? ' · changed ' + ago(r.pushed) : ''}</span>`
+  tip.hidden = false
+  const x = cb.left - box.left + cb.width / 2, y = cb.top - box.top
+  tip.style.left = Math.max(8, Math.min(box.width - 308, x - 150)) + 'px'
+  tip.style.top = (y > 220 ? y - tip.offsetHeight - 12 : y + cb.height + 12) + 'px'
+}
+
+// ---------- filter controls ----------
+const pressed = (b) => `aria-pressed="${!!b}"`
+const activeCount = () => [S.inc, S.exc, S.subs.length, S.h, S.form.length, S.tags.length, S.st !== 'default', S.o !== 'all', S.inst].filter(Boolean).length
+function renderFilters() {
+  $('#f-layers').innerHTML = LAYERS.map((l, k) => {
+    const on = !!(S.inc & 1 << k), off = !!(S.exc & 1 << k), n = C.layer[k]
+    let subs = ''
+    if (on) {
+      const list = SUBS.map((x, j) => [x, j]).filter(([x]) => x.startsWith(l + '/')).sort((a, b) => C.sub[b[1]] - C.sub[a[1]])
+      subs = `<div class="subs" role="group" aria-label="${esc(LAYER_LABEL[l])} sublayers">${list.map(([x, j]) => `<button class="chip${C.sub[j] ? '' : ' is-zero'}" type="button" data-sub="${esc(x)}" ${pressed(S.subs.includes(x))}>${esc(subLabel(x.split('/')[1]))}<span class="n">${nf.format(C.sub[j])}</span></button>`).join('')}</div>`
+    }
+    return `<li class="layer${off ? ' is-ex' : ''}"><button class="opt${n ? '' : ' is-zero'}" type="button" data-layer="${k}" ${pressed(on)}><span class="dot" style="--c: var(--l-${l})"></span>${esc(LAYER_LABEL[l])}<span class="n">${nf.format(n)}</span></button><button class="ex" type="button" data-ex="${k}" ${pressed(off)} aria-label="Leave out ${esc(LAYER_LABEL[l])}" title="Leave out ${esc(LAYER_LABEL[l])}">${icon('minus')}</button>${subs}</li>`
+  }).join('')
+  $('#f-h').innerHTML = HARN.map((h, k) => `<button class="chip${C.h[k] ? '' : ' is-zero'}" type="button" data-h="${k}" ${pressed(S.h & 1 << k)}>${esc(H_LABEL[h])}<span class="n">${nf.format(C.h[k])}</span></button>`).join('')
+  $('#f-form').innerHTML = FORMS.map((f, k) => `<button class="chip${C.form[k] ? '' : ' is-zero'}" type="button" data-form="${f}" ${pressed(S.form.includes(f))}>${esc(F_LABEL[f])}<span class="n">${nf.format(C.form[k])}</span></button>`).join('')
+  $('#f-status').innerHTML = STATUS.map(([k, t]) => `<button class="opt" type="button" data-st="${k}" aria-pressed="${S.st === k}">${t}<span class="n">${nf.format(C.st[k])}</span></button>`).join('')
+  $('#f-origin').innerHTML = ORIGIN.map(([k, t]) => `<button class="opt" type="button" data-o="${k}" aria-pressed="${S.o === k}">${t}<span class="n">${nf.format(C.o[k])}</span></button>`).join('')
+  $('#f-inst').setAttribute('aria-checked', S.inst)
+  $('#inst-n').textContent = nf.format(C.inst)
+  $('#tag-sel').hidden = !S.tags.length
+  document.querySelectorAll('#tag-mode .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === S.tm))
+  $('#tag-chips').innerHTML = S.tags.map((t) => `<button class="chip chip--x" type="button" aria-pressed="true" data-untag="${esc(t)}" aria-label="Remove tag ${esc(t)}">${esc(t)}${icon('x')}</button>`).join('')
+  const counted = []
+  for (let k = 0; k < TAGS.length; k++) if (C.tags[k] && !S.tags.includes(TAGS[k])) counted.push(k)
+  counted.sort((a, b) => C.tags[b] - C.tags[a])
+  $('#tag-top').innerHTML = counted.slice(0, 14).map((k) => `<button class="chip" type="button" data-tag="${esc(TAGS[k])}" aria-pressed="false">${esc(TAGS[k])}<span class="n">${nf.format(C.tags[k])}</span></button>`).join('') || '<p class="hint">No tags in these results.</p>'
+  const key = sortKey()
+  $('#sort').innerHTML = SORTS.filter(([k]) => k !== 'best' || S.q.trim()).map(([k, t]) => `<option value="${k}"${k === key ? ' selected' : ''}>${t}</option>`).join('')
+  renderActive()
+  renderTabs()
+  const collapsed = $('#filters').classList.contains('is-collapsed')
+  $('#filters-toggle span').textContent = (collapsed ? 'Show filters' : 'Hide filters') + (activeCount() ? ` (${activeCount()} on)` : '')
+}
+function renderActive() {
+  const a = []
+  LAYERS.forEach((l, k) => { if (S.inc & 1 << k) a.push(['layer:' + k, LAYER_LABEL[l]]); if (S.exc & 1 << k) a.push(['ex:' + k, 'Not ' + LAYER_LABEL[l], 1]) })
+  for (const x of S.subs) a.push(['sub:' + x, subLabel(x.split('/')[1])])
+  HARN.forEach((h, k) => { if (S.h & 1 << k) a.push(['h:' + k, 'Works with ' + H_LABEL[h]]) })
+  for (const f of S.form) a.push(['form:' + f, F_LABEL[f]])
+  for (const t of S.tags) a.push(['tag:' + t, 'Tag ' + t])
+  if (S.tags.length > 1) a.push(['tm', S.tm === 'all' ? 'All tags' : 'Any tag'])
+  if (S.st !== 'default') a.push(['st', STATUS.find(([k]) => k === S.st)[1]])
+  if (S.o !== 'all') a.push(['o', ORIGIN.find(([k]) => k === S.o)[1]])
+  if (S.inst) a.push(['inst', 'Installed here'])
+  const box = $('#active')
+  box.hidden = !a.length
+  box.innerHTML = a.map(([k, t, neg]) => `<button class="chip chip--x${neg ? ' is-neg' : ''}" type="button" data-widen="${esc(k)}" aria-label="Remove filter: ${esc(t)}">${esc(t)}${icon('x')}</button>`).join('') + (a.length ? '<button class="link-btn" type="button" data-widen="filters">Clear all filters</button>' : '')
+}
+function renderTabs() {
+  const tabs = [...document.querySelectorAll('#views .tab')]
+  for (const t of tabs) { const on = t.dataset.view === S.view; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1 }
+  const cur = tabs.find((t) => t.dataset.view === S.view), ind = $('#views .tabs__ind')
+  if (cur && cur.offsetWidth) { ind.style.width = cur.offsetWidth + 'px'; ind.style.transform = `translateX(${cur.offsetLeft}px)` }
+}
+
+// hero: one mountain per layer; height (square root) from the layer's count under the other filters; a click filters
+const RIDGE = [[-1, 0], [-.7, .3], [-.52, .24], [-.3, .62], [-.16, .55], [0, 1], [.14, .78], [.3, .84], [.5, .44], [.66, .5], [1, 0]]
+function buildRange() {
+  const W = 1400, H = 168, col = W / LAYERS.length
+  $('#ridges').innerHTML = `<line class="range__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/>` + LAYERS.map((l, k) => {
+    const cx = col * (k + .5), w = col * 1.05, flip = k % 2 ? -1 : 1
+    const pts = RIDGE.map(([x, y]) => `${Math.min(W, Math.max(0, cx + x * flip * w)).toFixed(1)} ${(H - y * (H - 4)).toFixed(1)}`)
+    return `<g class="ridge" data-k="${k}" style="--c: var(--l-${l})"><path d="M${pts.join(' L')} Z"/></g>`
+  }).join('')
+  $('#peaks').innerHTML = LAYERS.map((l, k) => `<li><button class="peak" type="button" data-peak="${k}" aria-pressed="false" style="--c: var(--l-${l})"><span class="peak__name"><span class="dot"></span>${esc(LAYER_LABEL[l])}</span><span class="peak__n"></span></button></li>`).join('')
+}
+function renderRange() {
+  const max = Math.max(1, ...C.layer), svg = $('#ridges')
+  const gs = [...svg.querySelectorAll('.ridge')]
+  gs.sort((a, b) => C.layer[b.dataset.k] - C.layer[a.dataset.k]).forEach((g) => svg.appendChild(g))
+  for (const g of gs) {
+    const k = +g.dataset.k, n = C.layer[k]
+    g.style.transform = `scaleY(${n ? (.08 + .92 * Math.sqrt(n / max)).toFixed(3) : .03})`
+    g.classList.toggle('is-on', !!(S.inc & 1 << k)); g.classList.toggle('is-off', !!(S.exc & 1 << k))
+  }
+  document.querySelectorAll('.peak').forEach((b) => {
+    const k = +b.dataset.peak
+    b.setAttribute('aria-pressed', !!(S.inc & 1 << k)); b.classList.toggle('is-off', !!(S.exc & 1 << k))
+    b.querySelector('.peak__n').textContent = nf.format(C.layer[k]) + ' tools'
+  })
+}
+function renderLead() {
+  $('#lead').innerHTML = `<b>${nf.format(N)}</b> harnesses, orchestrators, MCP servers, skills, plugins, frameworks and model infrastructure from ${L.sources.length} catalogs; <b>${nf.format(total)}</b> match your filters.`
+}
+
+// ---------- update loop ----------
+function update(opts = {}) {
+  if (!opts.keepPage) shown = PAGE
+  compute()
+  renderFilters(); renderRange(); renderLead(); renderResults()
+  writeHash()
+}
+const toggleBit = (m, k) => m ^ (1 << k)
+const toggleIn = (arr, x) => arr.includes(x) ? arr.filter((y) => y !== x) : [...arr, x]
+const dropSubs = (k) => { S.subs = S.subs.filter((x) => !x.startsWith(LAYERS[k] + '/')) }
+function toggleLayer(k) { S.inc = toggleBit(S.inc, k); S.exc &= ~(1 << k); if (!(S.inc & 1 << k)) dropSubs(k); update() }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a#home')
+  if (!b) return
+  const d = b.dataset
+  if (b.id === 'home') { e.preventDefault(); S = DEF(); $('#q').value = ''; $('#q-clear').hidden = true; return update() }
+  if (d.layer != null) return toggleLayer(+d.layer)
+  if (d.peak != null) return toggleLayer(+d.peak)
+  if (d.ex != null) { const k = +d.ex; S.exc = toggleBit(S.exc, k); S.inc &= ~(1 << k); dropSubs(k); return update() }
+  if (d.sub) { S.subs = toggleIn(S.subs, d.sub); return update() }
+  if (d.h != null) { S.h = toggleBit(S.h, +d.h); return update() }
+  if (d.form) { S.form = toggleIn(S.form, d.form); return update() }
+  if (d.tag) { S.tags = toggleIn(S.tags, d.tag); return update() }
+  if (d.untag) { S.tags = S.tags.filter((t) => t !== d.untag); return update() }
+  if (d.mode) { S.tm = d.mode; return update() }
+  if (d.st) { S.st = d.st; return update() }
+  if (d.o) { S.o = d.o; return update() }
+  if (d.view) { S.view = d.view; return update({ keepPage: true }) }
+  if (d.for) { S.for = d.for; return update({ keepPage: true }) }
+  if (d.widen) return widen(d.widen)
+  if (b.id === 'f-inst') { S.inst = !S.inst; return update() }
+  if (b.id === 'more') { shown += PAGE; renderResults(); const btn = $('#more'); if (btn) btn.focus(); return }
+  if (b.id === 'q-clear') { $('#q').value = ''; S.q = ''; b.hidden = true; $('#q').focus(); return update() }
+  if (b.id === 'theme') return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true)
+  if (b.id === 'filters-toggle') { const c = $('#filters').classList.toggle('is-collapsed'); b.setAttribute('aria-expanded', !c); return renderFilters() }
+})
+function widen(key) {
+  const at = key.indexOf(':'), a = at < 0 ? key : key.slice(0, at), v = at < 0 ? null : key.slice(at + 1)
+  if (a === 'q') { S.q = ''; $('#q').value = ''; $('#q-clear').hidden = true }
+  else if (a === 'tm') S.tm = S.tm === 'all' ? 'any' : 'all'
+  else if (a === 'tag') S.tags = S.tags.filter((t) => t !== v)
+  else if (a === 'layers') { S.inc = 0; S.exc = 0; S.subs = [] }
+  else if (a === 'layer') { S.inc &= ~(1 << +v); dropSubs(+v) }
+  else if (a === 'ex') S.exc &= ~(1 << +v)
+  else if (a === 'sub') S.subs = S.subs.filter((x) => x !== v)
+  else if (a === 'harness') S.h = 0
+  else if (a === 'h') S.h &= ~(1 << +v)
+  else if (a === 'forms') S.form = []
+  else if (a === 'form') S.form = S.form.filter((x) => x !== v)
+  else if (a === 'st') S.st = S.st === 'default' ? 'all' : 'default'
+  else if (a === 'o') S.o = 'all'
+  else if (a === 'inst') S.inst = false
+  else if (a === 'filters') S = { ...DEF(), q: S.q, sort: S.sort, view: S.view, for: S.for }
+  else if (a === 'all') { S = { ...DEF(), view: S.view, for: S.for, st: 'all' }; $('#q').value = ''; $('#q-clear').hidden = true }
+  update()
+}
+out.addEventListener('error', (e) => {
+  const img = e.target
+  if (img.tagName !== 'IMG' || !img.classList.contains('av')) return
+  const s = document.createElement('span'); s.className = 'av'; s.setAttribute('aria-hidden', 'true'); s.textContent = img.dataset.letter; img.replaceWith(s)
+}, true)
+out.addEventListener('mouseover', (e) => { if (S.view === 'map') showTip(e) })
+out.addEventListener('mouseleave', () => { const t = $('#tip'); if (t) t.hidden = true })
+out.addEventListener('click', (e) => { const c = e.target.closest('circle[data-i]'); if (c) window.open(R[+c.dataset.i].url, '_blank', 'noopener') })
+$('#ridges').addEventListener('click', (e) => { const g = e.target.closest('.ridge'); if (g) toggleLayer(+g.dataset.k) })
+$('#sort').addEventListener('change', (e) => { S.sort = e.target.value; update() })
+$('#views').addEventListener('keydown', (e) => {
+  const tabs = [...document.querySelectorAll('#views .tab')], i = tabs.findIndex((t) => t.dataset.view === S.view)
+  const n = tabs.length, j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1
+  if (j < 0) return
+  e.preventDefault(); S.view = tabs[j].dataset.view; update({ keepPage: true }); tabs[j].focus()
+})
+
+// search, debounced
+let timer = 0
+$('#q').addEventListener('input', (e) => {
+  $('#q-clear').hidden = !e.target.value
+  clearTimeout(timer)
+  timer = setTimeout(() => { S.q = e.target.value; if (S.sort === 'best' && !S.q.trim()) S.sort = ''; update() }, 180)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus() }
+})
+
+// tag autocomplete: a combobox over every tag, most used first
+const tagIn = $('#tag-in'), tagList = $('#tag-list')
+let tagOpts = [], tagAct = -1
+const closeTags = () => { tagList.hidden = true; tagIn.setAttribute('aria-expanded', 'false'); tagIn.removeAttribute('aria-activedescendant') }
+function openTags() {
+  const v = tagIn.value.trim().toLowerCase()
+  if (!v) return closeTags()
+  const starts = [], has = []
+  for (const k of tagsByTotal) {
+    const t = TAGS[k]
+    if (S.tags.includes(t)) continue
+    if (t.startsWith(v)) starts.push(k); else if (has.length < 10 && t.includes(v)) has.push(k)
+    if (starts.length >= 10) break
+  }
+  tagOpts = [...starts, ...has].slice(0, 10)
+  tagAct = tagOpts.length ? 0 : -1
+  tagList.innerHTML = tagOpts.length ? tagOpts.map((k, j) => `<li role="option" id="to-${j}" data-k="${k}" aria-selected="${j === tagAct}"><span>${esc(TAGS[k])}</span><span class="n">${nf.format(C.tags[k])} here · ${nf.format(tagTotal[k])} in all</span></li>`).join('') : '<li role="option" aria-disabled="true"><span>No tag holds these letters</span></li>'
+  tagList.hidden = false; tagIn.setAttribute('aria-expanded', 'true')
+  if (tagAct >= 0) tagIn.setAttribute('aria-activedescendant', 'to-0'); else tagIn.removeAttribute('aria-activedescendant')
+}
+function pickTag(k) { tagIn.value = ''; closeTags(); if (!S.tags.includes(TAGS[k])) { S.tags = [...S.tags, TAGS[k]]; update() } tagIn.focus() }
+tagIn.addEventListener('input', openTags)
+tagIn.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!tagOpts.length) return
+    e.preventDefault(); tagAct = (tagAct + (e.key === 'ArrowDown' ? 1 : -1) + tagOpts.length) % tagOpts.length
+    tagList.querySelectorAll('li').forEach((li, j) => li.setAttribute('aria-selected', j === tagAct))
+    tagIn.setAttribute('aria-activedescendant', 'to-' + tagAct)
+  } else if (e.key === 'Enter') { e.preventDefault(); if (tagAct >= 0) pickTag(tagOpts[tagAct]) }
+  else if (e.key === 'Escape') { tagIn.value = ''; closeTags() }
+})
+tagList.addEventListener('mousedown', (e) => { const li = e.target.closest('li[data-k]'); if (li) { e.preventDefault(); pickTag(+li.dataset.k) } })
+tagIn.addEventListener('blur', () => setTimeout(closeTags, 100))
+
+// theme: a saved choice wins over the system setting
+function setTheme(t, save) {
+  document.documentElement.dataset.theme = t
+  $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+  if (save) try { localStorage.setItem('open-agent-map-theme', t) } catch (e) {}
+}
+setTheme(document.documentElement.dataset.theme)
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  let saved = null; try { saved = localStorage.getItem('open-agent-map-theme') } catch (err) {}
+  if (!saved) setTheme(e.matches ? 'dark' : 'light')
+})
+window.addEventListener('hashchange', () => { S = readHash(); $('#q').value = S.q; $('#q-clear').hidden = !S.q; update() })
+let raf = 0
+window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderTabs) })
+
+// ---------- start ----------
+$('#built').textContent = 'Index built ' + builtDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+$('#foot').textContent = `OpenAgentMap lists ${nf.format(N)} entries from ${L.sources.length} catalogs, registries and package indexes. Descriptions are the catalogs' own text; stars, use and change dates come from GitHub and the package registries.`
+S = readHash(); $('#q').value = S.q; $('#q-clear').hidden = !S.q
+buildRange()
+update({ keepPage: true })
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const gs = [...$('#ridges').querySelectorAll('.ridge')]
+  gs.forEach((g) => { g.style.transitionDelay = (+g.dataset.k * 70) + 'ms' })
+  $('#range').classList.remove('is-rising')
+  setTimeout(() => gs.forEach((g) => { g.style.transitionDelay = '' }), 1200)
+}))
+})()
+}
+</script>
+</body>
+</html>

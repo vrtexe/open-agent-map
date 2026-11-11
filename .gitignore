@@ -1,0 +1,6 @@
+# Fetched inputs and caches stay local; the built site in docs/ is committed.
+build/cache/
+build/data/
+node_modules/
+.DS_Store
+build/ov/

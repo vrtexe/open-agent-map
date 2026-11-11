@@ -1,0 +1,321 @@
+[
+  {
+    "repo": "bradAGI/awesome-cli-coding-agents",
+    "type": "agent",
+    "covers": [
+      "cli-agents",
+      "orchestrators"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "phamquiluan/awesome-cli-agents",
+    "type": "agent",
+    "covers": [
+      "cli-agents",
+      "plugins"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "hashgraph-online/awesome-ai-plugins",
+    "type": "plugin",
+    "covers": [
+      "plugins",
+      "skills",
+      "mcp"
+    ]
+  },
+  {
+    "repo": "aloth/awesome-ai-agents",
+    "type": "framework",
+    "covers": [
+      "frameworks",
+      "cli-agents",
+      "orchestrators"
+    ]
+  },
+  {
+    "repo": "kyrolabs/awesome-agents",
+    "type": "framework",
+    "covers": [
+      "frameworks",
+      "cli-agents"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "andyrewlee/awesome-agent-orchestrators",
+    "type": "orchestrator",
+    "covers": [
+      "orchestrators"
+    ]
+  },
+  {
+    "repo": "Awakehsh/awesome-agent-tools",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "hesreallyhim/awesome-claude-code",
+    "type": "plugin",
+    "covers": [
+      "plugins",
+      "skills",
+      "orchestrators",
+      "mcp"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "jqueryscript/awesome-claude-code",
+    "type": "plugin",
+    "covers": [
+      "cli-agents",
+      "plugins",
+      "skills",
+      "mcp"
+    ]
+  },
+  {
+    "repo": "punkpeye/awesome-mcp-servers",
+    "type": "mcp",
+    "covers": [
+      "mcp"
+    ]
+  },
+  {
+    "repo": "wong2/awesome-mcp-servers",
+    "type": "mcp",
+    "covers": [
+      "mcp"
+    ]
+  },
+  {
+    "repo": "VoltAgent/awesome-agent-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "BehiSecc/awesome-claude-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "heilcheng/awesome-agent-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "hashgraph-online/awesome-codex-plugins",
+    "type": "plugin",
+    "covers": [
+      "plugins",
+      "skills",
+      "mcp"
+    ]
+  },
+  {
+    "repo": "RoggeOhta/awesome-codex-cli",
+    "type": "agent",
+    "covers": [
+      "cli-agents",
+      "skills",
+      "plugins"
+    ]
+  },
+  {
+    "repo": "e2b-dev/awesome-ai-agents",
+    "type": "agent",
+    "covers": [
+      "cli-agents",
+      "frameworks"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "kaushikb11/awesome-llm-agents",
+    "type": "framework",
+    "covers": [
+      "frameworks"
+    ]
+  },
+  {
+    "repo": "Jenqyang/Awesome-AI-Agents",
+    "type": "framework",
+    "covers": [
+      "frameworks",
+      "cli-agents"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "ai-for-developers/awesome-ai-coding-tools",
+    "type": "agent",
+    "covers": [
+      "cli-agents",
+      "plugins"
+    ]
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "kind": "marketplace-json",
+    "type": "plugin",
+    "covers": [
+      "plugins"
+    ],
+    "listing": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.claude-plugin/marketplace.json"
+  },
+  {
+    "repo": "agentclientprotocol/registry",
+    "kind": "acp-registry",
+    "type": "agent",
+    "covers": [
+      "cli-agents"
+    ],
+    "listing": "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json"
+  },
+  {
+    "repo": "registry.modelcontextprotocol.io",
+    "link": "https://registry.modelcontextprotocol.io",
+    "kind": "mcp-registry",
+    "type": "mcp",
+    "covers": [
+      "mcp"
+    ],
+    "listing": "https://registry.modelcontextprotocol.io/v0/servers?"
+  },
+  {
+    "repo": "awesome-opencode/awesome-opencode",
+    "kind": "yaml-dir",
+    "dirs": [
+      "agents",
+      "plugins",
+      "projects"
+    ],
+    "type": "plugin",
+    "covers": [
+      "plugins",
+      "orchestrators"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "kind": "skill-tree",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "kind": "skill-tree",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "openai/skills",
+    "kind": "skill-tree",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "kind": "skill-tree",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "wshobson/agents",
+    "kind": "skill-tree",
+    "type": "skill",
+    "covers": [
+      "skills",
+      "plugins"
+    ]
+  },
+  {
+    "repo": "alirezarezvani/claude-skills",
+    "kind": "skill-tree",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "VoltAgent/awesome-claude-code-subagents",
+    "kind": "skill-tree",
+    "agents": true,
+    "type": "plugin",
+    "covers": [
+      "subagents"
+    ]
+  },
+  {
+    "repo": "ccplugins/awesome-claude-code-plugins",
+    "type": "plugin",
+    "covers": [
+      "plugins"
+    ]
+  },
+  {
+    "repo": "gmh5225/awesome-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "kodustech/awesome-agent-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "Prat011/awesome-llm-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ],
+    "linksOnly": true
+  },
+  {
+    "repo": "skillmatic-ai/awesome-agent-skills",
+    "type": "skill",
+    "covers": [
+      "skills"
+    ]
+  },
+  {
+    "repo": "rohitg00/awesome-claude-code-toolkit",
+    "type": "plugin",
+    "covers": [
+      "plugins"
+    ]
+  }
+]
